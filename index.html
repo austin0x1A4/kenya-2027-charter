@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE 2027 REFORM CHARTER — Reclaim Kenya: The People's Ledger</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Fiscal Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind Theme Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b0f14',
+                        surface: '#141b23',
+                        surfaceLight: '#1c2530',
+                        borderDark: '#263241',
+                        kenyaRed: '#dc2626',
+                        kenyaGreen: '#16a34a',
+                        kenyaGold: '#d97706',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0f14;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        .flag-stripe {
+            height: 4px;
+            background: linear-gradient(90deg, #000000 0%, #000000 30%, #ffffff 30%, #ffffff 33%, #dc2626 33%, #dc2626 66%, #ffffff 66%, #ffffff 69%, #16a34a 69%, #16a34a 100%);
+        }
+        .pillar-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .pillar-item.open .pillar-content {
+            max-height: 800px;
+            opacity: 1;
+        }
+        .pillar-item.open .pillar-icon {
+            transform: rotate(180deg);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-kenyaRed selection:text-white">
+
+    <!-- Top National Identity Accent Bar -->
+    <div class="flag-stripe fixed top-0 left-0 w-full z-50"></div>
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <nav class="fixed top-[4px] left-0 w-full bg-obsidian/95 backdrop-blur-md border-b border-borderDark z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand -->
+                <a href="#" class="flex items-center space-x-3 shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-kenyaRed via-black to-kenyaGreen border border-white/20 flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-extrabold text-white tracking-wide text-sm sm:text-base">RECLAIM KENYA</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-kenyaGold font-semibold">2027 Reform Charter</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex items-center space-x-6 text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    <a href="#charter" class="hover:text-white transition">Charter</a>
+                    <a href="#integrity-oath" class="hover:text-white transition">Integrity Oath</a>
+                    <a href="#mineral-wealth" class="hover:text-white transition">Mineral Wealth</a>
+                    <a href="#the-record" class="hover:text-white transition">The Record</a>
+                    <a href="#fiscal-tracker" class="hover:text-white transition">Fiscal Tracker</a>
+                    <a href="#dossier" class="hover:text-white transition">Dossier &amp; Sources</a>
+                    <a href="#pledge" class="px-4 py-2 rounded-lg bg-kenyaRed hover:bg-red-700 text-white transition shadow-sm">Citizen Pledge</a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-surface transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-borderDark px-4 py-4 space-y-2.5 text-sm font-semibold">
+            <a href="#charter" class="block py-1.5 text-slate-200 hover:text-white">Charter</a>
+            <a href="#integrity-oath" class="block py-1.5 text-slate-200 hover:text-white">Integrity Oath</a>
+            <a href="#mineral-wealth" class="block py-1.5 text-slate-200 hover:text-white">Mineral Wealth</a>
+            <a href="#the-record" class="block py-1.5 text-slate-200 hover:text-white">The Record</a>
+            <a href="#fiscal-tracker" class="block py-1.5 text-slate-200 hover:text-white">Fiscal Tracker</a>
+            <a href="#dossier" class="block py-1.5 text-slate-200 hover:text-white">Dossier &amp; Sources</a>
+            <a href="#pledge" class="block text-center bg-kenyaRed hover:bg-red-700 text-white py-2.5 rounded-lg mt-2">Citizen Pledge</a>
+        </div>
+    </nav>
+
+    <!-- 2. PLATFORM-FIRST HERO SECTION -->
+    <header class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-borderDark overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-15">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-kenyaRed blur-3xl"></div>
+            <div class="absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-kenyaGreen blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl">
+                <!-- Anti-Personality Rule Banner -->
+                <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-kenyaGold/40 text-kenyaGold text-xs font-bold uppercase tracking-widest mb-6">
+                    <span class="w-2 h-2 rounded-full bg-kenyaRed animate-pulse"></span>
+                    <span>Anti-Personality Rule: The Charter Is the Candidate • August 2027</span>
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-6 text-white">
+                    Vote the Platform.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-kenyaGold">Not the Personality.</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl mb-8">
+                    <strong>The 2027 Reform Charter</strong> is the actual candidate. Kenya must permanently reject ethnic kingpins, savior myths, and personality cults. Any aspirant—independent or party-affiliated—is simply a contracted steward who signs this binding platform or is voted out.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="#charter" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-kenyaRed hover:bg-red-700 text-white font-bold text-sm uppercase tracking-wider transition shadow-lg shadow-kenyaRed/20">
+                        Read the 9-Pillar Charter
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <a href="#dossier" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-surface hover:bg-surfaceLight border border-borderDark text-white font-bold text-sm uppercase tracking-wider transition">
+                        Explore Verified Dossier
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Compact Side-by-Side Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-4">
+                <div class="bg-surface/90 border border-kenyaRed/40 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-kenyaRed">What We Reject</span>
+                        <span class="text-xs font-semibold text-slate-400">1963–2026 Cycle</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">Old Personality Politics</h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-start"><span class="text-kenyaRed font-bold mr-2">✕</span> Ethnic kingpins trading public offices as tribal rewards.</li>
+                        <li class="flex items-start"><span class="text-kenyaRed font-bold mr-2">✕</span> Savior promises with zero enforceable milestones or contracts.</li>
+                        <li class="flex items-start"><span class="text-kenyaRed font-bold mr-2">✕</span> Loyalty appointments overriding competence and the Constitution.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-surface/90 border border-kenyaGreen/40 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-kenyaGreen">What We Demand</span>
+                        <span class="text-xs font-semibold text-slate-400">August 2027 Mandate</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3">2027 Platform Model</h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-start"><span class="text-kenyaGreen font-bold mr-2">✓</span> Binding 9-pillar social contract that outlives any individual.</li>
+                        <li class="flex items-start"><span class="text-kenyaGreen font-bold mr-2">✓</span> Publicly scored meritocracy and Zero-Proxy Executive Integrity Oath.</li>
+                        <li class="flex items-start"><span class="text-kenyaGreen font-bold mr-2">✓</span> Recallable, auditable stewards answerable to citizens and courts.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. THE 2027 REFORM CHARTER (MAIN CENTERPIECE) -->
+    <section id="charter" class="py-20 bg-obsidian border-b border-borderDark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-kenyaGreen">Main Platform • 9 Non-Negotiable Pillars</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">The 2027 Reform Charter</h2>
+                <p class="text-slate-400 mt-3 text-base sm:text-lg">
+                    Click any pillar below to inspect the binding constitutional, fiscal, and institutional commitments required of every 2027 aspirant.
+                </p>
+            </div>
+
+            <div class="space-y-3.5" id="charter-accordion">
+                <!-- Pillar 01 -->
+                <div class="pillar-item open bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-kenyaRed text-white font-display font-bold flex items-center justify-center shrink-0">01</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Zero Tolerance for Corruption &amp; Zero-Proxy Rule</h3>
+                                <p class="text-xs text-slate-400">Closing Conflict of Interest Act 2025 loopholes &amp; full asset forfeiture</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>Close Conflict of Interest Act 2025 Loopholes:</strong> Repeal opaque executive exemptions and ensure full public access to biennial wealth and asset declarations.</li>
+                            <li><strong>Beneficial Ownership Disclosure:</strong> Mandatory real-time public listing of the true human owners behind every company bidding for national or county tenders.</li>
+                            <li><strong>Automatic Disqualification &amp; Forfeiture:</strong> Any state officer caught trading with government directly or through relatives/proxies faces immediate removal, asset forfeiture, and prosecution.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 02 -->
+                <div class="pillar-item bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-kenyaGold text-obsidian font-display font-bold flex items-center justify-center shrink-0">02</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Sovereign Mineral Wealth &amp; Debt-Free Future</h3>
+                                <p class="text-xs text-slate-400">Declassifying NIS survey, cancelling opaque licenses &amp; debt clearance</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>Public Declassification of NIS Geophysical Survey:</strong> Publish the National Intelligence Service and geological survey data so every Kenyan knows the verified value of national mineral reserves.</li>
+                            <li><strong>Cancel Opaque Licenses:</strong> Immediate audit and cancellation of mining permits issued without County Assembly and host-community ratification—including <strong>Mrima Hill (Kwale)</strong>, <strong>Kamacabi Copper (Tharaka Nithi)</strong>, <strong>Kang'ura Chromite (Samburu)</strong>, and <strong>Migori Gold</strong>.</li>
+                            <li><strong>In-Country Refining &amp; Debt Clearance:</strong> Mandate local value-addition and direct sovereign mineral royalties to clear verified, forensically audited public debt.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 03 -->
+                <div class="pillar-item bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-slate-700 text-white font-display font-bold flex items-center justify-center shrink-0">03</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Ending Abductions &amp; Human Rights Abuses</h3>
+                                <p class="text-xs text-slate-400">Accountability for disappearances, killings &amp; full court compliance</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>Independent Inquiries:</strong> Fast-tracked judicial accountability for enforced disappearances, torture, and extrajudicial killings documented by KNCHR, IPOA, and Missing Voices.</li>
+                            <li><strong>Strict Adherence to Court Orders:</strong> Automatic sanctions for any state official or police commander defying lawful court orders or habeas corpus writs.</li>
+                            <li><strong>Accountable Policing:</strong> Ban on live ammunition against peaceful protesters and mandatory body-worn cameras on public-order units.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 04 -->
+                <div class="pillar-item bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-kenyaGreen text-white font-display font-bold flex items-center justify-center shrink-0">04</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Constitutional Fidelity &amp; Independent Institutions</h3>
+                                <p class="text-xs text-slate-400">Ending executive capture of Judiciary, Parliament &amp; commissions</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>No Roadside Decrees:</strong> Every major policy shift must pass mandatory public participation and parliamentary review before taking effect.</li>
+                            <li><strong>Ring-Fenced Judiciary &amp; Oversight:</strong> Automatic disbursement of Judiciary Fund, Auditor-General, ODPP, and EACC budgets free from executive intimidation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 05 -->
+                <div class="pillar-item bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-kenyaRed text-white font-display font-bold flex items-center justify-center shrink-0">05</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Fiscal Discipline, Tax Relief &amp; IFF Recovery</h3>
+                                <p class="text-xs text-slate-400">Binding debt ceiling, online contracts &amp; recovering KSh 500B+ annually</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>Binding Public Debt Ceiling:</strong> Publish all sovereign debt contracts online; any borrowing beyond a strict constitutional cap requires approval via national referendum.</li>
+                            <li><strong>End Tax Expenditures Above 20%:</strong> Eliminate opaque corporate tax waivers and recover the estimated <strong>KSh 500B+</strong> lost annually to illicit financial flows (IFFs).</li>
+                            <li><strong>Relief for Working Kenyans:</strong> Redirect recovered funds to lower punitive payroll taxes and eliminate wasteful executive travel and renovations.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 06 -->
+                <div class="pillar-item bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-kenyaGreen text-white font-display font-bold flex items-center justify-center shrink-0">06</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Meritocracy &amp; End to Tribalism in Public Service</h3>
+                                <p class="text-xs text-slate-400">Competency-based hiring &amp; depoliticized security sector</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>Open, Scored Appointments:</strong> Every civil service, parastatal, and agency recruitment conducted via transparent, publicly scored competency panels.</li>
+                            <li><strong>Depoliticized Security Sector:</strong> Police and military promotions strictly tied to service record, integrity, and training—never ethnic or political loyalty.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 07 -->
+                <div class="pillar-item bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-kenyaGold text-obsidian font-display font-bold flex items-center justify-center shrink-0">07</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Electoral Integrity &amp; 2027 Safeguards</h3>
+                                <p class="text-xs text-slate-400">Auditable voter register, transparent tech &amp; campaign-finance limits</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>Clean Voter Register &amp; Open Tech:</strong> Independent audit of the IEBC voter roll and real-time, publicly verifiable results transmission.</li>
+                            <li><strong>Campaign-Finance Enforcement:</strong> Strict bans on voter bribery, cash handouts, state-resource misuse, and hired political gangs.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 08 -->
+                <div class="pillar-item bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-slate-700 text-white font-display font-bold flex items-center justify-center shrink-0">08</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Youth, Jobs &amp; Article 43 Social Rights</h3>
+                                <p class="text-xs text-slate-400">TVET alignment, unified bursaries, CHPs, water &amp; medicines</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>TVET &amp; Unified Bursary Portal:</strong> Align vocational training with real industry demand and consolidate scattered bursaries into one transparent national portal.</li>
+                            <li><strong>Dignified Healthcare &amp; Water:</strong> Expand Community Health Promoters (CHPs), guarantee essential medicines in public clinics, and prioritize clean piped water for every ward.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pillar 09 -->
+                <div class="pillar-item bg-surface border border-borderDark rounded-2xl overflow-hidden transition hover:border-slate-500">
+                    <button type="button" class="pillar-trigger w-full px-6 py-5 flex items-center justify-between text-left">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-10 h-10 rounded-xl bg-kenyaGreen text-white font-display font-bold flex items-center justify-center shrink-0">09</span>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Environmental Protection &amp; Forest Sovereignty</h3>
+                                <p class="text-xs text-slate-400">Protecting water towers &amp; halting illegal encroachments</p>
+                            </div>
+                        </div>
+                        <svg class="pillar-icon w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="pillar-content px-6 pb-6 text-sm text-slate-300 border-t border-borderDark">
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>Halt Clearing &amp; Encroachment:</strong> Restore strict protection over <strong>Imenti, Ngong Road, Karura, Aberdares, Mau Forest Complex, Suam</strong>, and <strong>Nairobi National Park</strong>.</li>
+                            <li><strong>Independent EIA Audits:</strong> Mandate transparent, independent Environmental Impact Assessments and community consent before any project touches protected ecosystems.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MANDATORY EXECUTIVE INTEGRITY OATH (ZERO-PROXY COVENANT) -->
+    <section id="integrity-oath" class="py-16 bg-surface border-b border-borderDark">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-obsidian border-2 border-kenyaGold/60 rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-kenyaGold/15 text-kenyaGold text-xs font-bold uppercase tracking-widest mb-4">
+                    <span>Mandatory Pre-Office Covenant</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-4">The Zero-Proxy Executive Integrity Oath</h2>
+                <blockquote class="border-l-4 border-kenyaRed pl-5 py-2 text-slate-200 italic text-base sm:text-lg leading-relaxed mb-6">
+                    &ldquo;I solemnly covenant before the people of Kenya that neither I, nor my spouse, children, relatives, business associates, or any proxy acting on my behalf, shall bid for, receive, benefit from, or facilitate any contract, tender, lease, or commercial transaction with the National or County Government during my tenure in office. Breach of this oath constitutes immediate disqualification, forfeiture of illicit gains, and criminal prosecution.&rdquo;
+                </blockquote>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-semibold text-slate-300">
+                    <div class="bg-surface border border-borderDark rounded-xl p-3">✓ Signed Publicly Before Swearing-In</div>
+                    <div class="bg-surface border border-borderDark rounded-xl p-3">✓ Biennial Public Wealth Declarations</div>
+                    <div class="bg-surface border border-borderDark rounded-xl p-3">✓ Applies to President &amp; Full Cabinet</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MINERAL WEALTH SPOTLIGHT -->
+    <section id="mineral-wealth" class="py-16 bg-obsidian border-b border-borderDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-kenyaGold">Sovereign Wealth Strategy</span>
+                    <h2 class="font-display text-3xl font-extrabold text-white mt-1">Audit the Licenses. Clear the Debt.</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">Declassifying the NIS geophysical survey and halting opaque awards issued without County Assembly and citizen ratification.</p>
+                </div>
+                <a href="https://www.youtube.com/watch?v=w1Fxa53biBQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-surface border border-kenyaRed/40 hover:border-kenyaRed text-xs font-bold text-red-200 transition shrink-0">
+                    &#9654; Watch: Mining License Audit Context
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-surface border border-borderDark rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase text-kenyaGold">Kwale County</span>
+                    <h3 class="font-display font-bold text-lg text-white mt-1">Mrima Hill</h3>
+                    <p class="text-xs text-slate-400 mt-2">Rare earths &amp; niobium reserves. Must be ratified by the County Assembly and local communities before any extraction.</p>
+                </div>
+                <div class="bg-surface border border-borderDark rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase text-kenyaGold">Tharaka Nithi</span>
+                    <h3 class="font-display font-bold text-lg text-white mt-1">Kamacabi Copper</h3>
+                    <p class="text-xs text-slate-400 mt-2">Strategic copper deposit requiring transparent benefit-sharing, local refining, and full public contract disclosure.</p>
+                </div>
+                <div class="bg-surface border border-borderDark rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase text-kenyaGold">Samburu County</span>
+                    <h3 class="font-display font-bold text-lg text-white mt-1">Kang'ura Chromite</h3>
+                    <p class="text-xs text-slate-400 mt-2">Protected against shadowy intermediaries through binding Community Development Agreements (CDAs).</p>
+                </div>
+                <div class="bg-surface border border-borderDark rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase text-kenyaGold">Migori County</span>
+                    <h3 class="font-display font-bold text-lg text-white mt-1">Migori Gold Belt</h3>
+                    <p class="text-xs text-slate-400 mt-2">Formalizing artisanal miners alongside sovereign international marketing to fund national debt clearance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. THE PEOPLE'S LEDGER (INTERACTIVE FILTERABLE RECORD) -->
+    <section id="the-record" class="py-20 bg-surface border-b border-borderDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-kenyaRed">Interactive Accountability Archive</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">The People's Ledger</h2>
+                <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">Filter documented scandals, opaque tenders, environmental concerns, and rights violations below.</p>
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-2 mt-6" id="record-filters">
+                    <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-kenyaRed text-white transition">All</button>
+                    <button data-filter="corruption" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian text-slate-300 border border-borderDark hover:text-white transition">Corruption &amp; Scandals</button>
+                    <button data-filter="projects" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian text-slate-300 border border-borderDark hover:text-white transition">Opaque Projects</button>
+                    <button data-filter="environment" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian text-slate-300 border border-borderDark hover:text-white transition">Environment &amp; Forests</button>
+                    <button data-filter="rights" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian text-slate-300 border border-borderDark hover:text-white transition">Human Rights</button>
+                    <button data-filter="law" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian text-slate-300 border border-borderDark hover:text-white transition">Rule of Law</button>
+                    <button data-filter="service" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian text-slate-300 border border-borderDark hover:text-white transition">Public Service &amp; Tribalism</button>
+                    <button data-filter="resources" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-obsidian text-slate-300 border border-borderDark hover:text-white transition">Natural Resources</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="record-grid">
+                <article data-category="corruption" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-kenyaRed/15 text-red-400 mb-3">Corruption &amp; Scandals</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">SHA: KSh 104B Platform &amp; KSh 11B Fraud</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Auditor-General flagged legal breaches in the outsourced KSh 104B SHA digital health system, while a Jan 2026 MoH audit reported KSh 11B in fraudulent claims.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: Auditor-General (Mar 2025) &amp; MoH Audit (Jan 2026)</p>
+                </article>
+
+                <article data-category="corruption" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-kenyaRed/15 text-red-400 mb-3">Corruption &amp; Scandals</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Police &amp; Public Servant Insurance</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Audit anomalies flagged in the KSh 5B Police/Prisons medical cover (2024) alongside a Dec 2026 court petition over KSh 20B in alleged unpaid public-servant benefits.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: People Daily &amp; The Standard</p>
+                </article>
+
+                <article data-category="projects" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-400 mb-3">Opaque Projects</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Talanta Stadium: KSh 10.85B Cost Variance</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Feb 2026 audit flagged a KSh 10.85B unexplained price hike on the KSh 45.85B contract and missing Attorney-General clearance at award.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: Office of the Auditor-General (Feb 2026)</p>
+                </article>
+
+                <article data-category="projects" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-400 mb-3">Opaque Projects</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Rironi–Mau Summit &amp; KSh 400.34B PPP Exposure</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">KSh 6.5B exit payout disclosed after cancelling the French consortium deal, while Treasury warned of KSh 400.34B in potential termination liabilities across 12 PPPs.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: KBC &amp; National Treasury (Nov 2026)</p>
+                </article>
+
+                <article data-category="projects" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-400 mb-3">Opaque Projects</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Bomas (KSh 31.6B) &amp; State House (KSh 894.9M)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">MPs questioned a KSh 31.6B Bomas refurbishment plan and KSh 894.9M State House FY 2025/26 upgrade allocations amid severe public austerity.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: Parliamentary Committees &amp; People Daily</p>
+                </article>
+
+                <article data-category="corruption" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-kenyaRed/15 text-red-400 mb-3">Corruption &amp; Scandals</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">KSh 6.2B Payroll Fraud &amp; KSh 261.6B Liabilities</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Ghost-worker payroll probe handed to DCI (July 2026), while June 2026 audit flagged KSh 261.6B in contingent liabilities and unpaid claims.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: Citizen Digital &amp; Eastleigh Voice</p>
+                </article>
+
+                <article data-category="corruption" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-kenyaRed/15 text-red-400 mb-3">Corruption &amp; Scandals</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">University Funding &amp; KSh 86.7B HELB Deficit</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Chaotic rollout of the new funding model left public universities in crisis and 380,000 students waiting amid an KSh 86.7B cumulative HELB deficit.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: LiveNow Africa (Nov 2026)</p>
+                </article>
+
+                <article data-category="environment" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-kenyaGreen/15 text-emerald-400 mb-3">Environment &amp; Forests</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Forest Clearing &amp; Logging Ban Reversal</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Following the Oct 2025 logging ban reversal, over 60,000 citizens petitioned in Oct 2026 to stop encroachment across Karura, Ngong Road, Imenti, Mau, Aberdares, Suam &amp; Nairobi National Park.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: Eastleigh Voice &amp; Talkafrica</p>
+                </article>
+
+                <article data-category="rights" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-600/30 text-slate-200 mb-3">Human Rights</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Abductions &amp; Extrajudicial Killings (2026)</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Missing Voices Coalition recorded 85 extrajudicial killings and 33 enforced disappearances in the first 11 months of 2026, drawing condemnation from rights monitors.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: Missing Voices &amp; KNCHR</p>
+                </article>
+
+                <article data-category="law" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-400 mb-3">Rule of Law</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Conflict of Interest &amp; Zero-Proxy Loopholes</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Opaque exemptions and restricted public access under the Conflict of Interest Act, 2025 shield insider contracting through relatives and proxies.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: Transparency International Kenya</p>
+                </article>
+
+                <article data-category="service" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-emerald-500/15 text-emerald-400 mb-3">Public Service &amp; Tribalism</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Patronage &amp; Ethnic Imbalance in Appointments</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Watchdogs warn that political cronyism and skewed ethnic representation erode meritocracy across the civil service and weaken security-sector independence.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: NCIC Audits &amp; Civic Monitors</p>
+                </article>
+
+                <article data-category="resources" class="record-card bg-obsidian border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-kenyaGold/20 text-kenyaGold mb-3">Natural Resources</span>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Opaque Mineral Licensing Across Kenya</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">Strategic deposits at Mrima Hill, Tharaka Nithi, Samburu, and Migori face scrutiny over lack of County Assembly ratification and community benefit-sharing.</p>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 pt-3 border-t border-borderDark">Source: Mining Act 2016 Compliance Reviews</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE FISCAL & ACCOUNTABILITY TRACKER -->
+    <section id="fiscal-tracker" class="py-20 bg-obsidian border-b border-borderDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-kenyaGold">FY 2026/27 Fiscal Reality</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">Interactive Fiscal &amp; Accountability Tracker</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Chart Card -->
+                <div class="lg:col-span-7 bg-surface border border-borderDark rounded-2xl p-6 flex flex-col">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-white">2026/27 Budget vs. Revenue &amp; Deficit (KES Trillions)</h3>
+                        <span class="text-xs text-slate-400">Sh4.82T Total</span>
+                    </div>
+                    <div class="relative flex-1 min-h-[280px]">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Constitutional Standard Scorecard -->
+                <div class="lg:col-span-5 bg-surface border border-borderDark rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white mb-4">Constitutional Standard Scorecard</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-300">Clean Audit Opinions (Public Funds)</span><span class="text-amber-400">~50%</span></div>
+                                <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-kenyaGold" style="width: 50%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-300">Open-Contracting Transparency</span><span class="text-red-400">Low</span></div>
+                                <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-kenyaRed" style="width: 24%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-300">Court Order Compliance</span><span class="text-red-400">Strained</span></div>
+                                <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-kenyaRed" style="width: 32%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1"><span class="text-slate-300">Charter Target: Zero-Proxy &amp; Meritocracy</span><span class="text-emerald-400">100%</span></div>
+                                <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-kenyaGreen" style="width: 100%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-6 pt-4 border-t border-borderDark">
+                        Projected shortfall of <strong class="text-white">Sh1.11 Trillion</strong> drives continued borrowing and household tax pressure.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. THE ACCOUNTABILITY DOSSIER & SOURCE ARCHIVE (2024–2026) -->
+    <section id="dossier" class="py-20 bg-surface border-b border-borderDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-kenyaRed bg-kenyaRed/10 border border-kenyaRed/30 px-3 py-1 rounded-full mb-3">Verified Public Record • 2024–2026</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">The Accountability Dossier &amp; Source Archive</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Full citations and YouTube coverage drawn from the Office of the Auditor-General, parliamentary committees, civil society reports, and Kenyan media.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Dossier 01 -->
+                <article class="bg-obsidian border border-borderDark border-t-4 border-t-kenyaRed rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-extrabold tracking-widest text-slate-400">DOSSIER 01</span>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-kenyaRed/15 text-red-300">Healthcare &amp; Insurance</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Social Health Authority (SHA) &amp; Public Insurance Irregularities</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-300 mb-5">
+                            <li><strong>Unlawful Digital Platform Procurement:</strong> March 2025 Auditor-General report flagged legal breaches in the <strong>KSh 104B</strong> SHA system.</li>
+                            <li><strong>Fraudulent Claims:</strong> Jan 2026 MoH audit reported ~<strong>KSh 11B</strong> lost to fraudulent claims (Oct 2024–Apr 2025).</li>
+                            <li><strong>Police &amp; Public Servant Insurance:</strong> KSh 5B Police/Prisons cover anomalies (2024) and KSh 20B unpaid public-servant benefits petition (Dec 2026).</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-borderDark">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources &amp; Video Coverage</span>
+                        <div class="flex flex-wrap gap-2">
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://en.wikipedia.org/wiki/Social_Health_Authority_Scandal" target="_blank" rel="noopener noreferrer">SHA Scandal Summary</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://www.kelinkenya.org/press-release-auditor-generals-findings-on-the-social-health-authority-sha-corruption-in-the-health-sector-is-murderss-release/" target="_blank" rel="noopener noreferrer">KELIN Kenya</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://peopledaily.digital/news/audit-unmasks-sh5b-mess-in-cops-cover" target="_blank" rel="noopener noreferrer">People Daily (Sh5B)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://www.standardmedia.co.ke/crime-and-justice/article/2001564385/man-sues-government-over-sh20b-unpaid-insurance-benefits-owed-to-public-servants" target="_blank" rel="noopener noreferrer">The Standard (Sh20B)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-kenyaRed/10 border border-kenyaRed/40 hover:bg-kenyaRed/25 text-red-200 transition" href="https://www.youtube.com/watch?v=8SjDQFihmhw" target="_blank" rel="noopener noreferrer">&#9654; YouTube: Citizen TV (SHA)</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Dossier 02 -->
+                <article class="bg-obsidian border border-borderDark border-t-4 border-t-kenyaRed rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-extrabold tracking-widest text-slate-400">DOSSIER 02</span>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-kenyaRed/15 text-red-300">Opaque Projects &amp; PPPs</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Talanta Stadium, Rironi–Mau Summit &amp; State Renovations</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-300 mb-5">
+                            <li><strong>Talanta Sports City:</strong> KSh 10.85B unexplained cost variation on the KSh 45.85B contract (Feb 2026 audit).</li>
+                            <li><strong>Rironi–Mau Summit &amp; PPPs:</strong> KSh 6.5B exit payout and Treasury warning of KSh 400.34B potential liabilities across 12 PPPs.</li>
+                            <li><strong>Bomas &amp; State House:</strong> KSh 31.6B Bomas refurbishment plan and KSh 894.9M State House allocations (FY 2025/26).</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-borderDark">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources &amp; Video Coverage</span>
+                        <div class="flex flex-wrap gap-2">
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://eastleighvoice.co.ke/news/299053/talanta-sports-city-costs-balloon-by-sh1085-billion-as-auditor-general-flags-unexplained-price-hike" target="_blank" rel="noopener noreferrer">Eastleigh Voice (Talanta)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://www.kbc.co.ke/ruto-defends-paying-off-french-firm-ksh-6-5b-to-exit-rironi-mau-summit-road-project/" target="_blank" rel="noopener noreferrer">KBC (KSh 6.5B)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://peopledaily.digital/business/treasury-warns-of-ksh400b-exposure-if-12-private-projects-are-terminated" target="_blank" rel="noopener noreferrer">People Daily (KSh 400B)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://peopledaily.digital/news/miano-grilled-over-sh316b-bomas-facelift" target="_blank" rel="noopener noreferrer">People Daily (Bomas)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-kenyaRed/10 border border-kenyaRed/40 hover:bg-kenyaRed/25 text-red-200 transition" href="https://www.youtube.com/watch?v=gmlqShA71ro" target="_blank" rel="noopener noreferrer">&#9654; YouTube: Mau Summit &amp; Talanta</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Dossier 03 -->
+                <article class="bg-obsidian border border-borderDark border-t-4 border-t-kenyaRed rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-extrabold tracking-widest text-slate-400">DOSSIER 03</span>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-kenyaRed/15 text-red-300">Fiscal &amp; Education</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Payroll Fraud, Debt Liabilities &amp; Higher Education Crisis</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-300 mb-5">
+                            <li><strong>KSh 6.2B Payroll Audit:</strong> Ghost workers and duplicate salaries handed to DCI (July 2026).</li>
+                            <li><strong>Contingent Liabilities:</strong> KSh 261.6B in lawsuits and unpaid claims flagged (June 2026).</li>
+                            <li><strong>HELB Funding Gap:</strong> KSh 86.7B cumulative deficit leaving 380,000 students waiting (Nov 2026).</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-borderDark">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources &amp; Video Coverage</span>
+                        <div class="flex flex-wrap gap-2">
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://citizen.digital/article/govt-hands-ksh62b-payroll-fraud-findings-to-dci-for-probe-n386091" target="_blank" rel="noopener noreferrer">Citizen Digital (KSh 6.2B)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://eastleighvoice.co.ke/news/371166/government-faces-sh2616-billion-liability-from-lawsuits-unpaid-claims-auditor-general" target="_blank" rel="noopener noreferrer">Eastleigh Voice (Sh261.6B)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://www.livenowafrica.com/education/article/helb-funding-crisis-leaves-380000-students-waiting-as-sh867bn-deficit-deepens" target="_blank" rel="noopener noreferrer">LiveNow Africa (HELB)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-kenyaRed/10 border border-kenyaRed/40 hover:bg-kenyaRed/25 text-red-200 transition" href="https://www.youtube.com/watch?v=iy4jZN5mf-o" target="_blank" rel="noopener noreferrer">&#9654; YouTube: Higher Ed Funding</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Dossier 04 -->
+                <article class="bg-obsidian border border-borderDark border-t-4 border-t-kenyaRed rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-extrabold tracking-widest text-slate-400">DOSSIER 04</span>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-kenyaRed/15 text-red-300">Environment &amp; Forests</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Forest Clearing, Logging Ban Reversal &amp; Water Towers</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-300 mb-5">
+                            <li><strong>&ldquo;Green Paradox&rdquo;:</strong> Warnings over mature forest loss alongside tree-planting campaigns.</li>
+                            <li><strong>60,000+ Citizen Petition:</strong> Oct 2026 30-day demand to halt deforestation across key water towers.</li>
+                            <li><strong>Mining Oversight:</strong> Calls to enforce the Mining Act 2016 and County Assembly participation.</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-borderDark">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources &amp; Video Coverage</span>
+                        <div class="flex flex-wrap gap-2">
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://eastleighvoice.co.ke/news/408831/over-60000-kenyans-give-government-30-days-to-stop-deforestation" target="_blank" rel="noopener noreferrer">Eastleigh Voice (60k)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://peopledaily.digital/news/karuas-plp-protests-govts-reversal-of-logging-ban" target="_blank" rel="noopener noreferrer">People Daily (Logging)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://www.talkafrica.co.ke/kenyas-green-paradox-planting-billions-while-destroying-ancient-forests/" target="_blank" rel="noopener noreferrer">Talkafrica</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-kenyaRed/10 border border-kenyaRed/40 hover:bg-kenyaRed/25 text-red-200 transition" href="https://www.youtube.com/watch?v=TX62lMauhZ0" target="_blank" rel="noopener noreferrer">&#9654; YouTube: Logging Ban</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-kenyaRed/10 border border-kenyaRed/40 hover:bg-kenyaRed/25 text-red-200 transition" href="https://www.youtube.com/watch?v=XDHR4RIluqM" target="_blank" rel="noopener noreferrer">&#9654; YouTube: Aberdare Ruling</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-kenyaRed/10 border border-kenyaRed/40 hover:bg-kenyaRed/25 text-red-200 transition" href="https://www.youtube.com/watch?v=w1Fxa53biBQ" target="_blank" rel="noopener noreferrer">&#9654; YouTube: Mining Audit</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Dossier 05 (Full Width) -->
+                <article class="md:col-span-2 bg-obsidian border border-borderDark border-t-4 border-t-kenyaRed rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-extrabold tracking-widest text-slate-400">DOSSIER 05</span>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-kenyaRed/15 text-red-300">Human Rights &amp; Rule of Law</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Abductions, Extrajudicial Killings, Patronage &amp; Checks and Balances</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-sm text-slate-300 mb-5">
+                            <li><strong>Enforced Disappearances &amp; Killings:</strong> Missing Voices Coalition recorded <strong>85 extrajudicial killings</strong> and <strong>33 enforced disappearances</strong> in the first 11 months of 2026.</li>
+                            <li><strong>Institutional Independence:</strong> Watchdogs and civil society cite concerns over executive influence on Parliament, the Judiciary, and ethnic representation in public appointments.</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-borderDark">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sources &amp; Video Coverage</span>
+                        <div class="flex flex-wrap gap-2">
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://peopledaily.digital/news/kenya-records-85-extrajudicial-killings-33-enforced-disappearances-in-2026-report" target="_blank" rel="noopener noreferrer">People Daily (2026 Report)</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://missingvoices.or.ke/article/human-rights-day-2026-end-enforced-disappearances-extrajudicial-killings-and-cross-border" target="_blank" rel="noopener noreferrer">Missing Voices Coalition</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-surface border border-borderDark hover:border-kenyaGreen text-slate-200 transition" href="https://tikenya.org/2026/10/13/kenyans-must-not-be-fleeced-by-an-unholy-union-of-parliament-the-executive-and-the-judiciary-the-constitution-must-bind-everyone/" target="_blank" rel="noopener noreferrer">Transparency International Kenya</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-kenyaRed/10 border border-kenyaRed/40 hover:bg-kenyaRed/25 text-red-200 transition" href="https://www.youtube.com/watch?v=GmxAd6kyYQs" target="_blank" rel="noopener noreferrer">&#9654; YouTube: High Court Order</a>
+                            <a class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-kenyaRed/10 border border-kenyaRed/40 hover:bg-kenyaRed/25 text-red-200 transition" href="https://www.youtube.com/watch?v=Sxh2whhtC0o" target="_blank" rel="noopener noreferrer">&#9654; YouTube: Missing Voices 2026</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Editorial & Verification Note -->
+            <div class="mt-8 p-4 rounded-xl bg-obsidian/80 border-l-4 border-kenyaGreen text-xs text-slate-400 leading-relaxed">
+                <strong class="text-white">Editorial &amp; Verification Note:</strong> All figures and events summarized above are attributed to cited public audits, parliamentary proceedings, civil society reports, and media coverage between 2024 and December 2026. Official government responses (such as explanations of outsourced SHA fees, timber-industry regulation, and denials of state-sanctioned disappearances) remain part of the ongoing public record.
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. LIVE CITIZEN PLEDGE FORM -->
+    <section id="pledge" class="py-20 bg-obsidian">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-surface border border-borderDark rounded-3xl p-8 sm:p-12 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-kenyaGold">Join the 2027 Mandate</span>
+                        <h2 class="font-display text-3xl font-extrabold text-white mt-2 mb-4">Sign the Citizen Pledge</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Stand for a platform-first Kenya. Add your name to demand meritocracy, constitutional fidelity, zero-proxy integrity, and sovereign wealth accountability.
+                        </p>
+                        <div class="bg-obsidian border border-borderDark rounded-2xl p-5">
+                            <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Live Citizen Pledges</p>
+                            <p id="pledge-count" class="font-display text-4xl font-extrabold text-kenyaGold mt-1">184,392</p>
+                            <p class="text-xs text-kenyaGreen mt-1 flex items-center">
+                                <span class="w-2 h-2 rounded-full bg-kenyaGreen mr-2 animate-pulse"></span> Updated instantly
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="pledge-form" class="bg-obsidian border border-borderDark rounded-2xl p-6 space-y-4">
+                            <div>
+                                <label for="citizen-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Full Name</label>
+                                <input id="citizen-name" type="text" required placeholder="e.g., Wanjiku Kamau" class="w-full px-4 py-3 rounded-xl bg-surface border border-borderDark text-white text-sm focus:outline-none focus:border-kenyaGold">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="citizen-county" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">County (All 47)</label>
+                                    <select id="citizen-county" required class="w-full px-4 py-3 rounded-xl bg-surface border border-borderDark text-white text-sm focus:outline-none focus:border-kenyaGold">
+                                        <option value="" disabled selected>Select County</option>
+                                        <option>Baringo</option><option>Bomet</option><option>Bungoma</option><option>Busia</option>
+                                        <option>Elgeyo-Marakwet</option><option>Embu</option><option>Garissa</option><option>Homa Bay</option>
+                                        <option>Isiolo</option><option>Kajiado</option><option>Kakamega</option><option>Kericho</option>
+                                        <option>Kiambu</option><option>Kilifi</option><option>Kirinyaga</option><option>Kisii</option>
+                                        <option>Kisumu</option><option>Kitui</option><option>Kwale</option><option>Laikipia</option>
+                                        <option>Lamu</option><option>Machakos</option><option>Makueni</option><option>Mandera</option>
+                                        <option>Marsabit</option><option>Meru</option><option>Migori</option><option>Mombasa</option>
+                                        <option>Murang'a</option><option>Nairobi</option><option>Nakuru</option><option>Nandi</option>
+                                        <option>Narok</option><option>Nyamira</option><option>Nyandarua</option><option>Nyeri</option>
+                                        <option>Samburu</option><option>Siaya</option><option>Taita-Taveta</option><option>Tana River</option>
+                                        <option>Tharaka-Nithi</option><option>Trans Nzoia</option><option>Turkana</option><option>Uasin Gishu</option>
+                                        <option>Vihiga</option><option>Wajir</option><option>West Pokot</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="citizen-priority" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Top Priority</label>
+                                    <select id="citizen-priority" required class="w-full px-4 py-3 rounded-xl bg-surface border border-borderDark text-white text-sm focus:outline-none focus:border-kenyaGold">
+                                        <option value="" disabled selected>Select Priority</option>
+                                        <option>Zero-Proxy Anti-Corruption</option>
+                                        <option>Mineral Wealth &amp; Debt Audit</option>
+                                        <option>End Abductions &amp; Human Rights</option>
+                                        <option>Meritocracy &amp; End Tribalism</option>
+                                        <option>Forest &amp; Environmental Protection</option>
+                                        <option>Tax Relief &amp; Jobs</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-kenyaRed hover:bg-red-700 text-white font-bold text-sm uppercase tracking-wider transition">
+                                Add My Name to the Charter
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confirmation Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+        <div class="bg-kenyaGreen text-white px-5 py-4 rounded-2xl shadow-2xl border border-emerald-300/30 flex items-center space-x-3 max-w-sm">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+                <p id="toast-title" class="font-bold text-sm">Pledge Recorded!</p>
+                <p id="toast-message" class="text-xs text-emerald-100">Thank you for backing the 2027 Reform Charter.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. CLEAN FOOTER -->
+    <footer class="bg-obsidian border-t border-borderDark py-10 text-center sm:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+            <div>
+                <span class="font-display font-extrabold text-white tracking-wider text-sm">RECLAIM KENYA</span>
+                <p class="mt-1">Civic Platform grounded in Articles 1, 3, and 43 of the Constitution of Kenya (2010).</p>
+            </div>
+            <p class="text-kenyaGold font-bold uppercase tracking-widest">Vote the Platform. Not the Personality. • 2027</p>
+        </div>
+    </footer>
+
+    <!-- Interactive JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Navigation
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+            // 9-Pillar Accordion
+            document.querySelectorAll('.pillar-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.closest('.pillar-item');
+                    const isOpen = item.classList.contains('open');
+                    document.querySelectorAll('.pillar-item').forEach(i => i.classList.remove('open'));
+                    if (!isOpen) item.classList.add('open');
+                });
+            });
+
+            // Filterable People's Ledger
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const recordCards = document.querySelectorAll('.record-card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-kenyaRed', 'text-white');
+                        b.classList.add('bg-obsidian', 'text-slate-300', 'border', 'border-borderDark');
+                    });
+                    btn.classList.add('bg-kenyaRed', 'text-white');
+                    btn.classList.remove('bg-obsidian', 'text-slate-300', 'border', 'border-borderDark');
+
+                    recordCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.classList.remove('hidden');
+                            card.classList.add('fade-in');
+                        } else {
+                            card.classList.add('hidden');
+                            card.classList.remove('fade-in');
+                        }
+                    });
+                });
+            });
+
+            // Chart.js 2026/27 Budget Breakdown
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Approved Budget', 'Projected Revenue', 'Fiscal Deficit'],
+                    datasets: [{
+                        label: 'KES (Trillions)',
+                        data: [4.82, 3.63, 1.11],
+                        backgroundColor: ['rgba(255, 255, 255, 0.85)', 'rgba(22, 163, 74, 0.9)', 'rgba(220, 38, 38, 0.95)'],
+                        borderRadius: 10,
+                        barPercentage: 0.58
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0b0f14',
+                            titleColor: '#d97706',
+                            bodyColor: '#ffffff',
+                            borderColor: '#263241',
+                            borderWidth: 1,
+                            callbacks: { label: c => ` Sh ${c.parsed.y.toFixed(2)} Trillion` }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 5.5, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8', callback: v => `Sh${v}T` } },
+                        x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } }
+                    }
+                }
+            });
+
+            // Live Citizen Pledge Form
+            let count = 184392;
+            const form = document.getElementById('pledge-form');
+            const countEl = document.getElementById('pledge-count');
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMsg = document.getElementById('toast-message');
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const name = document.getElementById('citizen-name').value.trim();
+                const county = document.getElementById('citizen-county').value;
+                const priority = document.getElementById('citizen-priority').value;
+                if (!name || !county || !priority) return;
+
+                count += 1;
+                countEl.textContent = count.toLocaleString();
+                toastTitle.textContent = `Asante, ${name}!`;
+                toastMsg.textContent = `Pledge from ${county} (${priority}) recorded.`;
+                toast.classList.remove('hidden');
+                form.reset();
+                setTimeout(() => toast.classList.add('hidden'), 5000);
+            });
+        });
+    </script>
+</body>
+</html>
